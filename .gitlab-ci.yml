@@ -27,7 +27,7 @@ composer:
     - pecl install imagick
     - docker-php-ext-enable imagick
   variables:
-    DRUPAL_CORE: "11.1.0"
+    DRUPAL_CORE: "11.4.14"
   artifacts:
     exclude:
       - '.git'
@@ -48,6 +48,8 @@ tests:
   services:
     - name: 'drupalci/mysql-8'
       alias: database
+    - name: selenium/standalone-chrome:latest
+      alias: selenium
   variables:
     _WEB_ROOT: 'web'
     SIMPLETEST_DB: "mysql://drupaltestbot:drupaltestbotpw@database/drupal"
@@ -55,23 +57,8 @@ tests:
   script:
     # === Environment Setup ===
     - apt-get update -yqq
-    # Install necessary tools: wget, unzip, curl, gnupg (for Chrome key), mysql-client, xvfb (needed?), imagick deps
     - apt-get install -yqq wget unzip curl gnupg default-mysql-client xvfb libmagickwand-dev imagemagick jq
-
-    # Install Chrome
-    - echo "Installing Chrome..."
-    - wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add -
-    - echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google.list
-    - apt-get update -yqq
-    - apt-get install -yqq google-chrome-stable
-    - echo "Installed Chrome version:"
-    - google-chrome --version
-
-    # Install matching ChromeDriver dynamically
-    - echo "Installing matching ChromeDriver..."
-    - bash .gitlab-ci/install-chromedriver.sh
-
-    # Install Imagick for VisualCeption
+    - ln -sf /dev/null /var/log/apache2/access.log
     - echo "Installing Imagick..."
     - pecl install imagick
     - docker-php-ext-enable imagick
@@ -98,7 +85,7 @@ tests:
 
     # Start web server
     - echo "Starting PHP web server..."
-    - php -S 0.0.0.0:80 -t web/ &
+    - php -S 0.0.0.0:80 -t web/ > /dev/null 2>&1 &
     - sleep 2 # Give server a moment to start
     - echo "127.0.0.1 web" >> /etc/hosts
 
@@ -125,44 +112,40 @@ tests:
       ];" >> web/sites/default/settings.php
     # Add hash salt (important!)
     - echo "\$settings['hash_salt'] = 'dummy-salt-for-ci-tests-replace-me-later';" >> web/sites/default/settings.php
+    
+    # Ensure files dir exists and is writable
+    - mkdir -p web/sites/default/files
+    - chmod -R 777 web/sites/default/files
+
+    # Disable CSS/JS aggregation for CI
+    - echo "\$config['system.performance']['css']['preprocess'] = FALSE;" >> web/sites/default/settings.php
+    - echo "\$config['system.performance']['js']['preprocess'] = FALSE;" >> web/sites/default/settings.php
 
     # Install Drupal with Drush
     - echo "Installing Drupal via Drush..."
     - ./vendor/bin/drush site-install droopler install_configure_form.enable_demo_content=1 --account-name=admin --account-pass=admin --site-name="Droopler CI" -y
 
-    # === WebDriver Setup ===
-    # Start ChromeDriver in background
-    - echo "Starting ChromeDriver..."
-    - /usr/local/bin/chromedriver --port=9515 --url-base=/wd/hub --verbose --log-path=./chromedriver.log > chromedriver.stdout.log 2> chromedriver.stderr.log &
-    - sleep 5 # Give ChromeDriver more time to start fully
-    - echo "Checking ChromeDriver status..."
-    - curl -v http://localhost:9515/status || { echo "Could not connect to ChromeDriver!"; exit 1; }
+    # Clear cache
+    - ./vendor/bin/drush cr
 
     # === Run Tests ===
     # Build Codeception
     - echo "Building Codeception..."
     - ./vendor/bin/codecept build
 
-    # Run only Acceptance for now
+    # Run only Acceptance and JsCapable for now
     - echo "Running Acceptance tests..."
     - ./vendor/bin/codecept run Acceptance --xml --env gitlab
 
+    - echo "Running JsCapable tests..."
+    - ./vendor/bin/codecept run JsCapable --xml --env gitlab
+
     # Output success message (if tests pass)
     - echo "Codeception tests completed."
-
-  after_script:
-    - echo "--- ChromeDriver stdout log --- (if file exists)"
-    - cat chromedriver.stdout.log || echo "chromedriver.stdout.log not found."
-    - echo "--- ChromeDriver stderr log --- (if file exists)"
-    - cat chromedriver.stderr.log || echo "chromedriver.stderr.log not found."
-    - echo "--- End ChromeDriver Logs ---"
 
   artifacts:
     when: always
     paths:
       - tests/_output/
       - web/sites/default/settings.php # Useful for debugging db connection
-      - chromedriver.log
-      - chromedriver.stdout.log
-      - chromedriver.stderr.log
     expire_in: 1 day

@@ -64,18 +64,8 @@
     {{ title_prefix }}
   {% endblock %}
 
-  {% block node_title %}
-    {% if not page %}
-      {%
-        include 'droopler_theme:heading' with {
-        content: label|default(''),
-        heading_html_tag: heading_html_tag|default('h2'),
-        title_link: title_link|default(url),
-        heading_attributes: title_attributes,
-      }
-      %}
-    {% endif %}
-  {% endblock %}
+  {# The title comes from the Layout Builder title block of this display. #}
+  {% block node_title %}{% endblock %}
 
   {% block node_title_suffix %}
     {{ title_suffix }}
