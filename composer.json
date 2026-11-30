@@ -1,6 +1,6 @@
 {
   "name": "droptica/droopler",
-  "version": "dev-5.1.x",
+  "version": "5.1.2",
   "description": "Droopler - SEO Friendly CMS & Site Builder - is a Drupal-based website builder that helps you create beautiful, fast, and easy-to-manage websites",
   "type": "project",
   "license": "GPL-2.0-or-later",
@@ -25,15 +25,26 @@
         "version": "1.8.2",
         "type": "drupal-library",
         "dist": {
-          "url": "https://github.com/mably/slick/archive/refs/heads/topic/jquery4.zip",
+          "url": "https://github.com/mably/slick/archive/5671b28d1fb14fe6f08b8defb06477bcdc5fd806.zip",
+          "type": "zip"
+        }
+      }
+    },
+    "turbojettechnologies/colorbox": {
+      "type": "package",
+      "package": {
+        "name": "turbojettechnologies/colorbox",
+        "version": "1.7.0",
+        "type": "drupal-library",
+        "dist": {
+          "url": "https://github.com/TurbojetTechnologies/colorbox/archive/b8c18673b64e917f7bd2eb8697e77adc2acf319b.zip",
           "type": "zip"
         }
       }
     }
   },
   "require": {
-    "php": ">=8.1",
-    "bower-asset/colorbox": "^1.6",
+    "php": ">=8.3",
     "bower-asset/masonry": "^4.2",
     "composer/installers": "^2.2",
     "cweagans/composer-patches": "^1.6",
@@ -48,22 +59,22 @@
     "drupal/colorbox": "^2.0",
     "drupal/components": "^3.0",
     "drupal/conditional_fields": "^4.0@alpha",
-    "drupal/config_update": "2.0.x-dev@dev",
+    "drupal/config_update": "^2.0@alpha",
     "drupal/contact_formatter": "^2.0",
     "drupal/core-composer-scaffold": "^11",
     "drupal/core-project-message": "^11",
-    "drupal/core-recommended": "^11",
+    "drupal/core-recommended": "^11.4",
     "drupal/dashboard": "^2.0",
     "drupal/default_content": "^2.0@alpha",
     "drupal/emulsify_twig": "^5.0",
     "drupal/entity_reference_display": "^2.0",
     "drupal/entity_reference_revisions": "^1.3",
     "drupal/facets": "^2.0",
-    "drupal/field_group": "^3.0",
+    "drupal/field_group": "^4.0",
     "drupal/field_validation": "^3.0@beta",
-    "drupal/frontend_editing": "^1.8.10",
-    "drupal/gin": "^4.0",
-    "drupal/gin_toolbar": "^2.0",
+    "drupal/frontend_editing": "^1.9.4",
+    "drupal/gin": "^5.0",
+    "drupal/gin_toolbar": "^3.0",
     "drupal/google_analytics": "^4.0",
     "drupal/google_tag": "^2.0",
     "drupal/link_attributes": "^1.1 || ^2.1",
@@ -79,17 +90,18 @@
     "drupal/simple_sitemap": "^4.1",
     "drupal/smtp": "^1.0@beta",
     "drupal/svg_image": "^3.0",
-    "drupal/tvi": "2.0.x-dev@dev",
+    "drupal/tvi": "^2.0",
     "drupal/twig_tweak": "^3.4",
-    "drupal/webform": "6.3.0-beta1",
+    "drupal/webform": "^6.3",
     "drush/drush": "^13",
     "mably/slick": "^1.8",
     "mglaman/composer-drupal-lenient": "^1.0",
-    "npm-asset/countup": "^1.9",
+    "npm-asset/countup.js": "^1.9",
     "npm-asset/in-viewport": "^3.6",
     "npm-asset/jquery-ui-touch-punch": "^0.2",
     "npm-asset/select2": "^4.1",
     "oomphinc/composer-installers-extender": "^2.0",
+    "turbojettechnologies/colorbox": "^1.7",
     "wikimedia/composer-merge-plugin": "^2.1"
   },
   "require-dev": {
@@ -128,6 +140,7 @@
       "oomphinc/composer-installers-extender": true,
       "php-http/discovery": true,
       "phpstan/extension-installer": true,
+      "symfony/runtime": true,
       "tbachert/spi": true,
       "wikimedia/composer-merge-plugin": true
     },
@@ -160,11 +173,11 @@
     },
     "patches": {
       "drupal/core": {
-        "Claro - vertical tabs overflow": "https://git.drupalcode.org/project/drupal/-/merge_requests/5376.patch",
+        "Claro - vertical tabs overflow": "https://www.drupal.org/files/issues/2024-10-16/drupal-claro_theme_field_group_seems_to_hide_content_of_dropdown-3217868-61.patch",
         "Claro - paragraphs overflow": "https://www.drupal.org/files/issues/2023-01-25/3145188-37_0.patch"
       },
       "drupal/frontend_editing": {
-        "https://www.drupal.org/project/frontend_editing/issues/3517064": "https://git.drupalcode.org/project/frontend_editing/-/merge_requests/110.diff"
+        "https://www.drupal.org/project/frontend_editing/issues/3517064": "patches/frontend_editing/3517064-layout-builder-ajax-content-update.patch"
       },
       "drupal/paragraphs": {
         "The 'paragraph' entity type did not specify a translation handler.": "https://www.drupal.org/files/issues/2021-01-22/paragraph-entity-type-did-not-specify-translation-halder-3031598-45.patch"
@@ -172,8 +185,8 @@
       "drupal/ala": {
         "Fixed DI.": "patches/ala/ala_fix_di.patch"
       },
-      "drupal/admin_toolbar": {
-        "https://www.drupal.org/project/admin_toolbar/issues/3506824": "https://git.drupalcode.org/project/admin_toolbar/-/merge_requests/117.patch"
+      "turbojettechnologies/colorbox": {
+        "https://github.com/TurbojetTechnologies/colorbox/pull/1": "patches/colorbox/colorbox-1.7.0-keyboard-navigation.patch"
       }
     },
     "drupal-lenient": {

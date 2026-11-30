@@ -1,6 +1,8 @@
 @import "../../bootstrap/variables";
 
-$slick-font-path: "./fonts/" !default;
+// slick-theme resolves images (ajax-loader.gif) with $slick-font-path,
+// relative to the compiled components/carousel/carousel.css.
+$slick-font-path: "../../build/assets/images/" !default;
 $slick-font-family: "fontello" !default;
 $slick-loader-path: "../../" !default;
 $slick-arrow-color: $black !default;

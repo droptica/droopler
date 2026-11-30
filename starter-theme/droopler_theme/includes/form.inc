@@ -34,8 +34,11 @@ function droopler_theme_form_alter(&$form, FormStateInterface $form_state, $form
     $form['sort_by']['#attributes']['placeholder'] = t('Placeholder');
     unset($form['sort_order']);
     $query = \Drupal::request()->query->all();
-    if (isset($query['f'])) {
+    if (isset($query['f']) && is_array($query['f'])) {
       foreach ($query['f'] as $key => $value) {
+        if (!is_scalar($value)) {
+          continue;
+        }
         $form['f[' . $key . ']'] = [
           '#type' => 'hidden',
           '#value' => $value,

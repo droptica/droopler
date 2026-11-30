@@ -24,9 +24,9 @@ class DrushHelper extends Module
         return $output !== null ? trim($output) : '';
     }
 
-  /**
-   * Change user password.
-   */
+    /**
+     * Change user password.
+     */
     public function changeUserPassword($username, $newPassword)
     {
         $command = "user:password $username \"$newPassword\" --no-interaction";
@@ -44,15 +44,6 @@ class DrushHelper extends Module
         $output = $this->runDrush($command);
         $this->debug("Cleared cache");
         return $output;
-    }
-
-    /**
-     * Agregatinon off
-     */
-    public function agregatinonOff() 
-    {
-        $this->runDrush('cset -y system.performance css.preprocess 0');
-        $this->runDrush('cset -y system.performance js.preprocess 0');
     }
 
     /**

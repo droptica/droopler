@@ -27,7 +27,6 @@ function droopler_theme_library_info_alter(&$libraries, $extension) {
     $extensions = array_map('preg_quote', $extensions);
     $extensions = implode('|', $extensions);
 
-    \Drupal::logger('sandbox')->info('droopler_theme_library_info_build');
     if (!is_dir($directory)) {
       return [];
     }

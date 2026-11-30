@@ -73,6 +73,7 @@ install:
   - search
   - search_api
   - search_api_db
+  - search_node
   - shortcut
   - simple_sitemap
   - svg_image
@@ -129,6 +130,7 @@ config:
     search_api:
       - search_api.settings
     search_api_db: "*"
+    search_node: "*"
     shortcut: "*"
     simple_sitemap: "*"
     taxonomy: "*"
