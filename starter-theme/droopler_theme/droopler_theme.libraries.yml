@@ -27,6 +27,8 @@ select2-library:
   css:
     base:
       /libraries/select2/dist/css/select2.css: { minified: true }
+  dependencies:
+    - core/jquery
 
 select2:
   dependencies:
@@ -57,6 +59,8 @@ slick:
   css:
     component:
       /libraries/slick/slick/slick.css: { }
+  dependencies:
+    - core/jquery
 
 countup:
   remote: http://github.com/inorganik/countUp.js
@@ -88,6 +92,18 @@ in-viewport:
   js:
     /libraries/in-viewport/build/in-viewport.min.js: { minified: true }
 
+carousel:
+  dependencies:
+    - droopler_theme/slick
+
+tiles-gallery:
+  dependencies:
+    - droopler_theme/masonry
+
+counter:
+  dependencies:
+    - droopler_theme/countup
+    - droopler_theme/in-viewport
 
 # We create component libraries automatically, no need to be listed here
 # as long as they keep the same name for the folder,JS and CSS file

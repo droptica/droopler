@@ -12,7 +12,9 @@ props:
       type: array
       default: []
     component_attributes:
-      type: array
+      type:
+        - array
+        - object
       default: []
     text_align:
       type: string

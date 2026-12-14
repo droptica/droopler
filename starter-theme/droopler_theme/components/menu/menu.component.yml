@@ -3,6 +3,8 @@ props:
   type: object
   properties:
     items:
-      type: array
+      type:
+        - array
+        - object
       default: []
       description: 'The items of the menu.'
