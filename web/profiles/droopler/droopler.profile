@@ -310,3 +310,17 @@ function droopler_index_content($context): void {
     \Drupal::messenger()->addError(t('Error indexing content: @error', ['@error' => $e->getMessage()]));
   }
 }
+
+/**
+ * Implements hook_field_group_pre_render_alter().
+ *
+ * Field Group 4.1 accepts only valid tag names as the HTML element and falls
+ * back to "div" for "<none>". Droopler displays use "<none>" for groups that
+ * must not add markup (e.g. the direct children of Bootstrap rows), so render
+ * those groups without a wrapper.
+ */
+function droopler_field_group_pre_render_alter(array &$element, object &$group, array &$render_array): void {
+  if ($group->format_type === 'html_element' && ($group->format_settings['element'] ?? NULL) === '<none>') {
+    $element['#theme_wrappers'] = [];
+  }
+}

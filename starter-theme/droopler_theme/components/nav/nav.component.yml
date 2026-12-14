@@ -18,7 +18,9 @@ props:
       type: array
       default: []
     items:
-      type: array
+      type:
+        - array
+        - object
       default: []
 slots:
   nav_items:

@@ -51,12 +51,44 @@ function droopler_theme_library_info_alter(&$libraries, $extension) {
           $libraries[$file->name][$extension] = [
             '/' . $file->uri => [],
           ];
+          $libraries[$file->name]['dependencies'] = array_values(array_unique(array_merge(
+            $libraries[$file->name]['dependencies'] ?? [],
+            _droopler_theme_js_dependencies($file->uri),
+          )));
           break;
       }
     }
   }
 
   return $libraries;
+}
+
+/**
+ * Returns the core libraries a component script relies on.
+ *
+ * Component libraries are generated without a libraries.yml entry, so their
+ * dependencies are derived from the globals the script uses.
+ *
+ * @param string $uri
+ *   The path of the script.
+ *
+ * @return string[]
+ *   The library dependencies.
+ */
+function _droopler_theme_js_dependencies(string $uri): array {
+  $source = (string) file_get_contents($uri);
+  $dependencies = [];
+  $globals = [
+    'Drupal' => 'core/drupal',
+    'jQuery' => 'core/jquery',
+    'once(' => 'core/once',
+  ];
+  foreach ($globals as $needle => $library) {
+    if (str_contains($source, $needle)) {
+      $dependencies[] = $library;
+    }
+  }
+  return $dependencies;
 }
 
 /**
